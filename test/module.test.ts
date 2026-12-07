@@ -103,6 +103,9 @@ describe('as the application logger', () => {
 
     const capture = captureOutput();
     try {
+      // Nest declares its options as a `class` but expects a plain object literal here
+      // (documented usage), which this rule reports as a false positive.
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
       const app = await NestFactory.create(AppModule, { logger: false });
       app.useLogger(app.get(WOODCUTTER_NEST_PROVIDER));
       await app.init();
