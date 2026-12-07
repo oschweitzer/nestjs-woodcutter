@@ -2,15 +2,7 @@
   "name": "nestjs-woodcutter",
   "version": "1.0.0",
   "description": "NestJS module that logs through woodcutter, a small typed console logger built on winston",
-  "keywords": [
-    "nestjs",
-    "nest",
-    "logger",
-    "logging",
-    "woodcutter",
-    "winston",
-    "typescript"
-  ],
+  "keywords": ["nestjs", "nest", "logger", "logging", "woodcutter", "winston", "typescript"],
   "author": "Olivier Schweitzer (https://www.oschweitzer.dev/)",
   "license": "MIT",
   "repository": {
@@ -22,9 +14,7 @@
   "engines": {
     "node": ">=20.19"
   },
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
   "types": "./dist/cjs/index.d.ts",
@@ -45,9 +35,9 @@
   "scripts": {
     "build": "rimraf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/mark-formats.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
@@ -59,21 +49,17 @@
     "woodcutter": "^3.0.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.0",
+    "@biomejs/biome": "^2.6.10",
     "@nestjs/common": "^12.5.0",
     "@nestjs/core": "^12.5.0",
     "@nestjs/platform-express": "^12.5.0",
     "@nestjs/testing": "^12.5.0",
     "@types/node": "^20.19.0",
     "@vitest/coverage-v8": "^4.1.12",
-    "eslint": "^10.15.0",
-    "eslint-config-prettier": "^10.0.0",
-    "prettier": "^3.10.1",
     "reflect-metadata": "^0.2.2",
     "rimraf": "^6.0.0",
     "rxjs": "^7.8.2",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.2",
+    "typescript": "^7.0.2",
     "vitest": "^4.1.12",
     "woodcutter": "^3.0.0"
   }
